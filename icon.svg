@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#0f172a"/>
+  <path d="M96 150a54 54 0 0 1 54-54h132a54 54 0 0 1 54 54v74a54 54 0 0 1-54 54h-70l-62 52v-52a54 54 0 0 1-54-54z" fill="#38bdf8"/>
+  <path d="M416 262a54 54 0 0 0-54-54H246a54 54 0 0 0-54 54v74a54 54 0 0 0 54 54h70l62 52v-52a54 54 0 0 0 38-52z" fill="#fb923c"/>
+  <text x="216" y="208" font-family="Arial, sans-serif" font-size="96" font-weight="700" fill="#0f172a" text-anchor="middle">A</text>
+  <text x="304" y="350" font-family="Tahoma, sans-serif" font-size="96" font-weight="700" fill="#0f172a" text-anchor="middle">ب</text>
+</svg>

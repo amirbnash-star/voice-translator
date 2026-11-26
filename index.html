@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="description" content="Live two-way voice interpreter with automatic language detection, powered by Gemini.">
+  <title>Live Interpreter</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">🗣️</span>
+      <h1>Live Interpreter</h1>
+    </div>
+    <div class="top-actions">
+      <button id="clearBtn" class="icon-btn" title="Clear transcript" aria-label="Clear transcript">🗑️</button>
+      <button id="settingsBtn" class="icon-btn" title="Settings" aria-label="Settings">⚙️</button>
+    </div>
+  </header>
+
+  <div id="banner" class="banner" hidden></div>
+
+  <main id="transcript" class="transcript" aria-live="polite">
+    <div id="emptyState" class="empty">
+      <p class="empty-title">Two people, two languages, one phone.</p>
+      <p>Tap <strong>Person A</strong> or <strong>Person B</strong>, speak, and tap again to stop (or just pause). The app detects the language, translates it into the other person's language and reads it aloud.</p>
+      <p class="muted">Add your free Gemini API key in ⚙️ Settings first.</p>
+    </div>
+  </main>
+
+  <div id="status" class="status" role="status">Ready</div>
+
+  <footer class="controls">
+    <div class="mode-row">
+      <label class="switch">
+        <input type="checkbox" id="autoMode">
+        <span class="slider" aria-hidden="true"></span>
+        <span class="switch-label">Auto-alternate</span>
+      </label>
+      <button id="stopAllBtn" class="ghost-btn" hidden>■ Stop</button>
+    </div>
+    <div class="speak-row">
+      <button id="btnA" class="speak-btn speaker-a" data-speaker="A">
+        <span class="speak-icon" aria-hidden="true">🎤</span>
+        <span class="speak-title">Person A</span>
+        <span class="speak-lang" id="langLabelA">Auto</span>
+        <span class="level" aria-hidden="true"><span class="level-fill" id="levelA"></span></span>
+      </button>
+      <button id="btnB" class="speak-btn speaker-b" data-speaker="B">
+        <span class="speak-icon" aria-hidden="true">🎤</span>
+        <span class="speak-title">Person B</span>
+        <span class="speak-lang" id="langLabelB">Auto</span>
+        <span class="level" aria-hidden="true"><span class="level-fill" id="levelB"></span></span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- Settings drawer -->
+  <div id="settingsOverlay" class="overlay" hidden></div>
+  <aside id="settings" class="drawer" aria-hidden="true" aria-labelledby="settingsTitle" role="dialog">
+    <div class="drawer-head">
+      <h2 id="settingsTitle">Settings</h2>
+      <button id="closeSettings" class="icon-btn" aria-label="Close settings">✕</button>
+    </div>
+    <form id="settingsForm" class="drawer-body" autocomplete="off">
+      <section>
+        <label for="apiKey">Gemini API key</label>
+        <div class="key-row">
+          <input id="apiKey" type="password" placeholder="Paste your key from aistudio.google.com" spellcheck="false">
+          <button type="button" id="toggleKey" class="ghost-btn small" aria-label="Show or hide key">👁</button>
+        </div>
+        <p class="hint">Free key: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>. Stored only in this browser's localStorage and sent only to Google.</p>
+        <button type="button" id="testKey" class="ghost-btn small">Test key</button>
+        <span id="testResult" class="hint"></span>
+      </section>
+
+      <section>
+        <label for="model">Model ID</label>
+        <input id="model" type="text" spellcheck="false">
+        <p class="hint">Default <code>gemini-3.1-flash-lite</code>. Change this if Google renames it.</p>
+      </section>
+
+      <section class="grid2">
+        <div>
+          <label for="langA">Person A language</label>
+          <select id="langA"></select>
+        </div>
+        <div>
+          <label for="langB">Person B language</label>
+          <select id="langB"></select>
+        </div>
+        <p class="hint span2">"Auto-detect" remembers the language each person used on their last turn.</p>
+      </section>
+
+      <section class="grid2">
+        <div>
+          <label for="fallback1">Fallback pair</label>
+          <select id="fallback1"></select>
+        </div>
+        <div>
+          <label for="fallback2">&nbsp;</label>
+          <select id="fallback2"></select>
+        </div>
+        <p class="hint span2">Used before the other person has spoken: speech in one of these languages is translated into the other, and speech in any other language goes into the second one.</p>
+      </section>
+
+      <section>
+        <label for="inputMode">Input method</label>
+        <select id="inputMode">
+          <option value="audio">Record audio → Gemini (recommended, true auto-detect)</option>
+          <option value="speech">Browser speech recognition → Gemini (fallback)</option>
+        </select>
+      </section>
+
+      <section class="checks">
+        <label class="check"><input type="checkbox" id="autoStop"> Stop recording automatically when the speaker pauses</label>
+        <label class="check"><input type="checkbox" id="tts"> Speak translations aloud</label>
+        <label for="rate">Speech rate <span id="rateVal"></span></label>
+        <input id="rate" type="range" min="0.6" max="1.4" step="0.05">
+      </section>
+
+      <div class="drawer-foot">
+        <button type="button" id="resetLangs" class="ghost-btn">Forget detected languages</button>
+        <button type="submit" class="primary-btn">Save</button>
+      </div>
+    </form>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>
