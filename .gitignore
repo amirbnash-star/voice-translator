@@ -1,0 +1,17 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# Local secrets (the app stores the API key in browser localStorage only — never commit keys)
+.env
+.env.*
+*.key
+secrets.json
+
+# Logs / temp
+*.log
+node_modules/
+tmp/
