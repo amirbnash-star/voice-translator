@@ -15,3 +15,7 @@ secrets.json
 *.log
 node_modules/
 tmp/
+
+# local tool-call logs
+receipts/
+review-receipts/
